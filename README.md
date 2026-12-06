@@ -76,7 +76,7 @@ All topics live in one JavaScript array (`T`). Each topic has an id, icon, title
 
 ## Author
 
-Your Name – Your Course / University – 2026
+urazavci – Computer Programming Program / ahi evran university – 2026
 
 ## License
 

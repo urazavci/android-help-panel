@@ -77,7 +77,7 @@ All topics live in one JavaScript array (`T`). Each topic has an id, icon, title
 
 ## Author
 
-Your Name – Computer Programming Program – Vocational English course project – 2026
+urazavci – Computer Programming Program – Vocational English course project – 2026
 
 ## License
 

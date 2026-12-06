@@ -8,10 +8,11 @@ A simple, offline-friendly web app that gives step-by-step guides for common And
 
 ## Features
 
-- 27 troubleshooting topics in one panel
+- 28 troubleshooting topics in one panel
 - Step-by-step guides with checkboxes and a progress bar
 - Warnings for risky actions (for example: back up before a factory reset)
 - Instant search across all topics
+- Turkish / English language switch (one button)
 - Light and dark theme
 - Mobile-first layout, works on any Android phone browser
 - Progress is saved in the browser (localStorage)
@@ -76,7 +77,7 @@ All topics live in one JavaScript array (`T`). Each topic has an id, icon, title
 
 ## Author
 
-urazavci – Computer Programming Program / ahi evran university – 2026
+Your Name – Computer Programming Program – Vocational English course project – 2026
 
 ## License
 

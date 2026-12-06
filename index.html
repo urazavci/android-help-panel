@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Android Yardım Paneli</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f6;--sf:#fff;--ink:#14202e;--mute:#5b6b7c;--ac:#2b5bff;--acs:#e3eaff;--ln:#d5dde6;--wn:#8a4b00;--wns:#fff1d9;--ok:#157a4a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1722;--sf:#172233;--ink:#e8eef5;--mute:#93a3b5;--ac:#7c9bff;--acs:#22304f;--ln:#2a3a50;--wn:#ffc36b;--wns:#3a2b12;--ok:#5fd09a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1722;--sf:#172233;--ink:#e8eef5;--mute:#93a3b5;--ac:#7c9bff;--acs:#22304f;--ln:#2a3a50;--wn:#ffc36b;--wns:#3a2b12;--ok:#5fd09a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;line-height:1.15}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+h1{font-size:1.7rem}
+.sub{color:var(--mute);margin:4px 0 0}
+button{font:inherit;color:inherit;cursor:pointer}
+.tg{border:1px solid var(--ln);background:var(--sf);border-radius:10px;padding:8px 12px}
+input[type=search]{width:100%;font:inherit;padding:13px 14px;border:1px solid var(--ln);border-radius:12px;background:var(--sf);color:var(--ink);margin-bottom:16px}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.card{text-align:left;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px;min-height:112px}
+.card:hover{border-color:var(--ac)}
+.card .ic{font-size:1.7rem;line-height:1}
+.card b{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.05rem}
+.card span.d{color:var(--mute);font-size:.9rem}
+.card.hot{background:var(--ac);border-color:var(--ac);color:#fff}
+.card.hot span.d{color:#e6ecff}
+.empty{color:var(--mute);padding:24px 0}
+.back{border:0;background:none;color:var(--ac);padding:6px 0;margin-bottom:8px;font-weight:600}
+.guide{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:20px}
+.guide h2{font-size:1.6rem;margin-bottom:6px}
+.warn{background:var(--wns);color:var(--wn);border-radius:10px;padding:12px 14px;margin:14px 0;font-weight:500}
+.bar{height:8px;background:var(--acs);border-radius:99px;overflow:hidden;margin:14px 0 4px}
+.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .25s}
+.pt{color:var(--mute);font-size:.9rem;margin-bottom:10px}
+ol{list-style:none;margin:0;padding:0;counter-reset:s}
+li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--ln)}
+li::before{content:counter(s);flex:0 0 28px;height:28px;border-radius:50%;background:var(--acs);color:var(--ac);display:grid;place-items:center;font-weight:700;font-size:.9rem}
+li.done::before{content:"✓";background:var(--ok);color:var(--sf)}
+li.done .t{text-decoration:line-through;color:var(--mute)}
+li label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;flex:1}
+li input{margin-top:5px;width:18px;height:18px;flex:0 0 auto}
+.tip{color:var(--mute);font-size:.9rem;margin-top:16px}
+.rst{border:1px solid var(--ln);background:none;border-radius:10px;padding:8px 12px;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div><h1>Android Yardım Paneli</h1><p class="sub">Telefonunda sorun mu var? Başlığa dokun, adım adım rehberi izle.</p></div>
+<button class="tg" id="th" aria-label="Tema değiştir">Tema</button>
+</header>
+<div id="home">
+<input type="search" id="q" placeholder="Ara: format, pil, wifi, yavaş…" aria-label="Sorun ara">
+<div class="grid" id="grid"></div>
+<p class="empty" id="em" hidden>Sonuç yok. Başka bir kelime dene.</p>
+</div>
+<div id="view" hidden></div>
+</div>
+<script>
+var T=[
+{id:"format",ic:"🔄",t:"Format (fabrika ayarları)",d:"Telefonu sıfırla, temiz kurulum yap.",hot:1,w:"Format tüm verileri siler: fotoğraf, mesaj, uygulama. Önce yedek al. Pil en az %50 olsun.",s:["Yedek al: Ayarlar > Google > Yedekleme > Şimdi yedekle. Fotoğrafları Google Fotoğraflar'a gönder.","Google hesabını not et. Format sonrası aynı hesapla giriş istenebilir (FRP koruması).","Ayarlar > Sistem > Sıfırlama seçenekleri'ne git. Samsung'da: Ayarlar > Genel yönetim > Sıfırla.","'Tüm verileri sil (fabrika ayarlarına sıfırla)' seçeneğine dokun.","Ekran kilidi PIN veya şifreni gir, onayla ve 'Tüm verileri sil'e dokun.","Telefon yeniden başlar. Bu birkaç dakika sürebilir, kapatma.","Kurulum ekranında dilini seç, Wi-Fi'ye bağlan, Google hesabınla giriş yap. Yedeği geri yükle."],n:"Telefon açılmıyorsa: Güç + Ses Artırma tuşlarına basılı tut, Recovery menüsünden 'Wipe data/factory reset' seç. Tuş kombinasyonu markaya göre değişir."},
+{id:"yavas",ic:"🐢",t:"Telefon yavaş",d:"Donma, takılma, geç açılma.",w:"",s:["Telefonu yeniden başlat.","Ayarlar > Uygulamalar'dan kullanmadığın uygulamaları kaldır.","Ayarlar > Depolama'dan önbelleği ve gereksiz dosyaları temizle.","Ayarlar > Sistem > Yazılım güncelleme ile güncellemeleri kontrol et.","Geliştirici seçeneklerinde animasyon ölçeğini 0,5x yap (isteğe bağlı).","Hâlâ yavaşsa yedek al ve fabrika ayarlarına sıfırla."],n:"Ana ekranda çok fazla widget ve canlı duvar kâğıdı da yavaşlatır."},
+{id:"pil",ic:"🔋",t:"Pil çabuk bitiyor",d:"Şarj uzun gitmiyor.",w:"",s:["Ayarlar > Pil'e gir, hangi uygulamanın en çok harcadığına bak.","Pil harcayan uygulamayı kısıtla veya kaldır.","Ekran parlaklığını düşür, otomatik parlaklığı aç.","Kullanmadığın zaman konum, Bluetooth ve NFC'yi kapat.","Pil tasarrufu modunu aç.","Ekran zaman aşımını 30 saniyeye indir."],n:"Pil sağlığı çok düştüyse (şişme, çok hızlı bitme) servise git."},
+{id:"depo",ic:"💾",t:"Depolama dolu",d:"Yer açma yolları.",w:"",s:["Ayarlar > Depolama'yı aç, en çok yer kaplayanı gör.","Google Files uygulamasında 'Temizle' sekmesini kullan.","WhatsApp > Ayarlar > Depolama ve veri'den büyük dosyaları sil.","Fotoğrafları Google Fotoğraflar'a yedekle, sonra cihazdan sil.","Kullanmadığın büyük uygulamaları kaldır.","İndirilenler klasörünü kontrol et."],n:""},
+{id:"wifi",ic:"📶",t:"Wi-Fi / İnternet çalışmıyor",d:"Bağlanamıyor veya yavaş.",w:"",s:["Uçak modunu aç, 10 saniye bekle, kapat.","Wi-Fi'yi kapatıp aç. Başka bir cihazda internet var mı bak.","Modemi 30 saniye fişten çek, tekrar tak.","Ayarlar > Wi-Fi > ağa uzun bas > 'Unut', sonra şifreyle tekrar bağlan.","Ayarlar > Sistem > Sıfırlama seçenekleri > 'Wi-Fi, mobil ve Bluetooth ayarlarını sıfırla'.","Mobil veri sorunuysa SIM kartı çıkarıp tak ve APN ayarlarını kontrol et."],n:""},
+{id:"don",ic:"🧊",t:"Ekran dondu / açılmıyor",d:"Tepki vermiyor.",w:"",s:["Güç tuşuna 10-15 saniye basılı tut, zorla yeniden başlat.","Şarj et: en az 30 dakika orijinal şarj aletiyle.","Açılırsa Güvenli Mod'u dene: güç menüsünde 'Kapat'a uzun bas > 'Güvenli mod'.","Güvenli modda sorun yoksa son yüklediğin uygulamayı kaldır.","Hâlâ olmuyorsa Recovery'den önbellek bölümünü sil veya fabrika ayarlarına dön."],n:""},
+{id:"cokme",ic:"💥",t:"Uygulama çöküyor",d:"Açılmıyor, kapanıp duruyor.",w:"",s:["Uygulamayı son uygulamalardan kapat, tekrar aç.","Ayarlar > Uygulamalar > ilgili uygulama > Zorla durdur.","Depolama > Önbelleği temizle.","Play Store'dan uygulamayı güncelle.","Olmazsa kaldır ve yeniden yükle.","'Android System WebView'i de Play Store'dan güncelle."],n:""},
+{id:"guncel",ic:"⬇️",t:"Sistem güncellemesi",d:"Android'i güncelle.",w:"Şarj en az %50 olsun, Wi-Fi'ye bağlı ol.",s:["Ayarlar > Sistem > Sistem güncellemesi'ne git.","'Güncellemeleri denetle'ye dokun.","Yeni sürüm varsa 'İndir ve yükle'ye bas.","Bitince telefon yeniden başlar, kapatma."],n:"Samsung: Ayarlar > Yazılım güncelleme."},
+{id:"yedek",ic:"☁️",t:"Yedekleme ve geri yükleme",d:"Verini kaybetme.",w:"",s:["Ayarlar > Google > Yedekleme'ye git.","'Google One ile yedekleme'yi aç.","'Şimdi yedekle'ye dokun.","Kişiler için contacts.google.com'u kontrol et.","Yeni telefonda kurulumda 'Eski cihazdan yedeği geri yükle'yi seç."],n:""},
+{id:"sifre",ic:"🔒",t:"Ekran şifresini unuttum",d:"Kilit açma.",w:"Son çare: fabrika sıfırlama tüm veriyi siler.",s:["Birkaç yanlış denemeden sonra çıkan 'Şifreyi unuttum' seçeneğine dokun (varsa).","Samsung ise 'Find My Mobile' sitesinden 'Kilidi aç'ı dene.","Başka cihazdan android.com/find adresine gir, 'Cihazı sil' seç.","Telefon sıfırlanınca kurulumda Google hesabınla giriş yap."],n:""},
+{id:"ses",ic:"🔊",t:"Ses / hoparlör sorunu",d:"Ses gelmiyor veya cızırtı.",w:"",s:["Sessiz ve Rahatsız Etme modunun kapalı olduğunu kontrol et.","Medya ses seviyesini artır.","Bluetooth kulaklık bağlı mı bak, kapat.","Hoparlör deliğini yumuşak fırçayla temizle.","Yeniden başlat. Olmazsa Güvenli Mod'da test et."],n:""},
+{id:"dokunmatik",ic:"👆",t:"Dokunmatik çalışmıyor",d:"Ekran tepki vermiyor.",w:"",s:["Ekran koruyucuyu ve kılıfı kontrol et, ekranı kuru bezle sil.","Yeniden başlat.","Şarj aleti takılıyken test et (bazen parazit yapar).","Güvenli Mod'da dene.","Hâlâ olmuyorsa ekran donanım arızası olabilir, servise git."],n:""},
+{id:"bt",ic:"🎧",t:"Bluetooth bağlanmıyor",d:"Kulaklık, araç, saat eşleşmiyor.",w:"",s:["Bluetooth'u kapat, 10 saniye bekle, aç.","Cihazın eşleşme modunda olduğunu kontrol et.","Ayarlar > Bluetooth > cihazın yanındaki dişliye dokun > 'Unut'.","Cihazı baştan eşleştir.","Olmazsa Sistem > Sıfırlama seçenekleri > Bluetooth ayarlarını sıfırla."],n:"Aynı anda çok fazla cihaz bağlıysa birini kapat."},
+{id:"kamera",ic:"📷",t:"Kamera çalışmıyor",d:"Siyah ekran, açılmıyor, bulanık.",w:"",s:["Kamera uygulamasını kapat, tekrar aç.","Lensi yumuşak bezle sil, kılıfı kontrol et.","Ayarlar > Uygulamalar > Kamera > Depolama > Önbelleği temizle.","Kameranın izinlerini kontrol et (Kamera ve Mikrofon açık olmalı).","Yeniden başlat. Güvenli Mod'da dene.","Hâlâ siyah ekran varsa donanım arızası olabilir."],n:"Başka uygulama (WhatsApp, Zoom) kamerayı kullanıyor olabilir, onları kapat."},
+{id:"sarj",ic:"🔌",t:"Şarj olmuyor",d:"Kablo takılı ama dolmuyor.",w:"",s:["Başka kablo ve adaptör dene. Orijinal olanı kullan.","Şarj girişini kuru kürdan ile nazikçe temizle (toz birikir).","Farklı prize veya bilgisayara tak.","Telefonu yeniden başlat.","Ayarlar > Pil'de şarj korumasını (%80 sınır) kapatıp dene.","Hâlâ olmuyorsa şarj soketi arızalı olabilir, servise git."],n:"Sıvı temas ettiyse kullanma, servise götür."},
+{id:"isi",ic:"🔥",t:"Telefon ısınıyor",d:"Aşırı sıcak, uyarı veriyor.",w:"Çok sıcaksa kullanımı bırak. Buzdolabına veya dondurucuya koyma.",s:["Şarjı çıkar, ağır uygulamaları ve oyunları kapat.","Kılıfı çıkar.","Direkt güneşten uzaklaştır, gölgede dinlendir.","Ayarlar > Pil'den çok harcayan uygulamayı bul, kaldır.","Sistem ve uygulamaları güncelle.","Sürekli ısınıyorsa pil veya yazılım sorunu olabilir, servise git."],n:"Şarj + oyun birlikte en çok ısıtan kombinasyondur."},
+{id:"sim",ic:"📞",t:"Sinyal yok / SIM sorunu",d:"Arama ve mobil veri yok.",w:"",s:["Uçak modunu aç, 10 saniye bekle, kapat.","Telefonu yeniden başlat.","SIM kartı çıkar, temizle, tekrar tak.","Ayarlar > Bağlantılar > Mobil ağlar > Ağ operatörleri'nden elle operatör seç.","SIM'i başka telefonda dene. Orada da yoksa operatörü ara."],n:"Çift SIM'de doğru SIM'in mobil veri için seçili olduğuna bak."},
+{id:"bildirim",ic:"🔔",t:"Bildirimler gelmiyor",d:"Mesaj geç düşüyor.",w:"",s:["Rahatsız Etme modunu kapat.","Ayarlar > Bildirimler > Uygulama bildirimleri'nden ilgili uygulamayı aç.","Pil > Uygulama pil kullanımı'nda uygulamayı 'Kısıtlanmamış' yap.","Arka plan verisinin açık olduğunu kontrol et.","Uygulamayı güncelle, gerekirse yeniden yükle."],n:"Xiaomi, Huawei, Oppo'da 'Otomatik başlatma' iznini de aç."},
+{id:"ekrangor",ic:"📸",t:"Ekran görüntüsü ve kaydı",d:"Ekranı kaydetmek için.",w:"",s:["Ekran görüntüsü: Güç + Ses Kısma tuşlarına aynı anda bas.","Samsung'da avuç içiyle ekranı soldan sağa kaydırmak da çalışır.","Ekran kaydı: üstten aşağı çekip Hızlı Ayarlar'ı aç.","'Ekran kaydı' kutucuğuna dokun. Yoksa kalem simgesinden ekle.","Ses ve dokunuş seçeneğini belirle, 'Başlat'a bas.","Dosyaları Galeri veya Fotoğraflar'da bul."],n:""},
+{id:"hesap",ic:"👤",t:"Google hesabı ekle / kaldır",d:"Hesap değiştirme.",w:"Hesabı kaldırırsan o hesaba bağlı veriler telefondan gider.",s:["Ayarlar > Google veya Hesaplar'a git.","Eklemek için 'Hesap ekle' > Google'ı seç, giriş yap.","Kaldırmak için hesabı seç > 'Hesabı kaldır'.","Play Store'u açıp doğru hesabın seçili olduğunu kontrol et."],n:""},
+{id:"hotspot",ic:"📡",t:"İnternet paylaşımı (hotspot)",d:"Telefonu modem yap.",w:"",s:["Ayarlar > Ağ ve internet > Hotspot ve bağlantı paylaşımı'na git.","'Kablosuz hotspot'u seç.","Ağ adı ve şifreyi belirle.","Hotspot'u aç.","Diğer cihazda Wi-Fi listesinden telefonu seç, şifreyi gir."],n:"Mobil veri kotanı hızlı yer. Kullanmayınca kapat."},
+{id:"playstore",ic:"🛒",t:"Play Store hataları",d:"İndirme başlamıyor, bekliyor.",w:"",s:["İnternet bağlantını kontrol et.","Ayarlar > Uygulamalar > Google Play Store > Önbelleği temizle.","Aynı yerde 'Verileri temizle' dene, sonra Play Store'a gir.","Depolamada yer olduğundan emin ol.","Tarih ve saatin 'otomatik' olduğunu kontrol et.","Google hesabını kaldırıp yeniden ekle."],n:""},
+{id:"silinen",ic:"🗑️",t:"Silinen fotoğrafı geri getir",d:"Yanlışlıkla sildim.",w:"",s:["Google Fotoğraflar > Kitaplık > Çöp kutusu'na git.","Geri getireceğin fotoğrafı seç, 'Geri yükle'ye dokun.","Samsung Galeri'de: Menü > Geri dönüşüm kutusu.","Çöp kutusunda yoksa Google Drive ve WhatsApp yedeklerine bak."],n:"Çöp kutusu fotoğrafları yaklaşık 30-60 gün tutar."},
+{id:"virus",ic:"🛡️",t:"Reklam / virüs şüphesi",d:"Sürekli reklam, garip uygulama.",w:"",s:["Play Store > Profil > Play Protect > 'Tara'ya dokun.","Ayarlar > Uygulamalar'da tanımadığın uygulamayı kaldır.","Ayarlar > Güvenlik'te 'Bilinmeyen kaynaklardan yükleme' iznini kapat.","Chrome'da bildirim iznini kaldır (Site ayarları > Bildirimler).","Düzelmezse Güvenli Mod'da kaldır veya fabrika sıfırlaması yap."],n:"APK dosyalarını sadece güvendiğin kaynaktan yükle."},
+{id:"dondur",ic:"🔄",t:"Ekran dönmüyor",d:"Otomatik döndürme çalışmıyor.",w:"",s:["Hızlı Ayarlar'ı aç.","'Otomatik döndür' kutucuğunu aç.","Telefonu yan çevirerek dene.","Uygulama dönmeyi desteklemiyor olabilir, başka uygulamada dene.","Yeniden başlat."],n:""},
+{id:"dosya",ic:"💻",t:"Bilgisayara dosya aktar",d:"USB ile fotoğraf ve belge taşı.",w:"",s:["Telefonu kabloyla bilgisayara tak.","Bildirimden 'USB ile şarj' yazısına dokun.","'Dosya aktarımı' seçeneğini seç.","Bilgisayarda telefon sürücüsünü aç, DCIM klasöründen fotoğrafları kopyala."],n:"Mac'te Android File Transfer uygulaması gerekir."},
+{id:"bilgi",ic:"ℹ️",t:"Telefon bilgisi öğren",d:"Model, Android sürümü, IMEI.",w:"",s:["Ayarlar > Telefon hakkında'ya git.","Model adı ve Android sürümünü gör.","IMEI için arama ekranında *#06# yaz.","Yapı numarasına 7 kez basarsan Geliştirici seçenekleri açılır."],n:"Servise giderken IMEI ve modeli not al."},
+{id:"klavye",ic:"⌨️",t:"Dil ve klavye ayarı",d:"Türkçe karakter, dil değişimi.",w:"",s:["Ayarlar > Sistem > Diller ve giriş'e git.","Ekran klavyesi > Gboard > Diller'e dokun.","Türkçe'yi ekle.","Klavyede küre simgesine basarak dil değiştir."],n:""}];
+var st={};
+function sv(){try{localStorage.setItem("ay",JSON.stringify(st))}catch(e){}}
+try{st=JSON.parse(localStorage.getItem("ay")||"{}")}catch(e){st={}}
+var g=document.getElementById("grid"),q=document.getElementById("q"),em=document.getElementById("em"),home=document.getElementById("home"),vw=document.getElementById("view");
+function lc(s){return s.toLocaleLowerCase("tr")}
+function list(){var k=lc(q.value.trim()),n=0;g.innerHTML="";T.forEach(function(x){if(k&&lc(x.t+" "+x.d).indexOf(k)<0)return;n++;var b=document.createElement("button");b.className="card"+(x.hot?" hot":"");b.innerHTML='<span class="ic">'+x.ic+'</span><b>'+x.t+'</b><span class="d">'+x.d+'</span>';b.onclick=function(){open_(x.id)};g.appendChild(b)});em.hidden=n>0}
+function open_(id){var x=T.filter(function(a){return a.id===id})[0];var c=st[id]||[];home.hidden=true;vw.hidden=false;
+var h='<button class="back" id="bk">← Tüm sorunlar</button><div class="guide"><h2>'+x.ic+' '+x.t+'</h2><p class="sub">'+x.d+'</p>';
+if(x.w)h+='<div class="warn">⚠ '+x.w+'</div>';
+h+='<div class="bar"><i id="pb"></i></div><div class="pt" id="pt"></div><ol>';
+x.s.forEach(function(s,i){h+='<li id="l'+i+'"><label><input type="checkbox" data-i="'+i+'"'+(c.indexOf(i)>-1?" checked":"")+'><span class="t">'+s+'</span></label></li>'});
+h+='</ol>';if(x.n)h+='<p class="tip">💡 '+x.n+'</p>';
+h+='<button class="rst" id="rs">İlerlemeyi sıfırla</button><p class="tip">Menü adları marka ve Android sürümüne göre değişebilir. Bulamazsan ayarlarda arama kutusunu kullan.</p></div>';
+vw.innerHTML=h;window.scrollTo(0,0);
+function upd(){var cs=vw.querySelectorAll("input[type=checkbox]"),d=[];cs.forEach(function(e,i){var l=document.getElementById("l"+i);l.className=e.checked?"done":"";if(e.checked)d.push(i)});st[id]=d;sv();document.getElementById("pb").style.width=Math.round(d.length/cs.length*100)+"%";document.getElementById("pt").textContent=d.length+" / "+cs.length+" adım tamam"+(d.length===cs.length?" ✓ Bitti!":"")}
+vw.querySelectorAll("input[type=checkbox]").forEach(function(e){e.onchange=upd});
+document.getElementById("bk").onclick=function(){vw.hidden=true;home.hidden=false;window.scrollTo(0,0)};
+document.getElementById("rs").onclick=function(){vw.querySelectorAll("input[type=checkbox]").forEach(function(e){e.checked=false});upd()};
+upd()}
+q.oninput=list;list();
+document.getElementById("th").onclick=function(){var r=document.documentElement,d=r.getAttribute("data-theme")==="dark"||(!r.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme: dark)").matches);r.setAttribute("data-theme",d?"light":"dark")};
+</script>
+</body>
+</html>

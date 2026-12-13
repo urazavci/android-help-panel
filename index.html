@@ -47,6 +47,11 @@ li input{margin-top:5px;width:18px;height:18px;flex:0 0 auto}
 .tip{color:var(--mute);font-size:.9rem;margin-top:16px}
 .rst{border:1px solid var(--ln);background:none;border-radius:10px;padding:8px 12px;margin-top:12px}
 </style>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1b7f4d">
+<script>
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+</script>
 </head>
 <body>
 <div class="wrap">

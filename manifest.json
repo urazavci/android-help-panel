@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Android Yardım Paneli",
+  "short_name": "Yardım Paneli",
+  "description": "Telefon sorunları için adım adım rehber.",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1b7f4d",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

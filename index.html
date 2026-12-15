@@ -46,6 +46,56 @@ li label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;flex:1}
 li input{margin-top:5px;width:18px;height:18px;flex:0 0 auto}
 .tip{color:var(--mute);font-size:.9rem;margin-top:16px}
 .rst{border:1px solid var(--ln);background:none;border-radius:10px;padding:8px 12px;margin-top:12px}
+  /* ---- ANİMASYONLAR ---- */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+header{animation:drop .5s ease backwards}
+.guide{animation:rise .4s ease backwards}
+.warn{animation:rise .4s ease .15s backwards}
+
+.card{transition:transform .2s,box-shadow .2s,background-color .35s,border-color .2s,color .35s}
+.card:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(20,32,46,.15)}
+.card:active{transform:scale(.96)}
+.card .ic{display:inline-block;transition:transform .25s}
+.card:hover .ic{transform:scale(1.2) rotate(-8deg)}
+.card.hot .ic{animation:spin 8s linear infinite}
+
+.grid.in .card{animation:rise .45s ease backwards;animation-delay:.5s}
+.grid.in .card:nth-child(1){animation-delay:.02s}
+.grid.in .card:nth-child(2){animation-delay:.06s}
+.grid.in .card:nth-child(3){animation-delay:.10s}
+.grid.in .card:nth-child(4){animation-delay:.14s}
+.grid.in .card:nth-child(5){animation-delay:.18s}
+.grid.in .card:nth-child(6){animation-delay:.22s}
+.grid.in .card:nth-child(7){animation-delay:.26s}
+.grid.in .card:nth-child(8){animation-delay:.30s}
+.grid.in .card:nth-child(9){animation-delay:.34s}
+.grid.in .card:nth-child(10){animation-delay:.38s}
+.grid.in .card:nth-child(11){animation-delay:.42s}
+.grid.in .card:nth-child(12){animation-delay:.46s}
+
+.guide li{animation:rise .4s ease backwards}
+.guide li:nth-child(1){animation-delay:.10s}
+.guide li:nth-child(2){animation-delay:.17s}
+.guide li:nth-child(3){animation-delay:.24s}
+.guide li:nth-child(4){animation-delay:.31s}
+.guide li:nth-child(5){animation-delay:.38s}
+.guide li:nth-child(6){animation-delay:.45s}
+.guide li:nth-child(7){animation-delay:.52s}
+.guide li:nth-child(n+8){animation-delay:.6s}
+li.done::before{animation:pop .35s ease}
+
+.tg,.rst,.back{transition:transform .15s,background-color .2s}
+.tg:active,.rst:active{transform:scale(.93)}
+.back:hover{transform:translateX(-4px)}
+input[type=search]{transition:box-shadow .2s,border-color .2s}
+input[type=search]:focus{border-color:var(--ac);box-shadow:0 0 0 4px var(--acs)}
+body,.guide,.tg,input[type=search],.warn{transition:background-color .35s,color .35s,border-color .35s}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
   <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1b7f4d">

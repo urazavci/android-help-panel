@@ -51,6 +51,7 @@ li input{margin-top:5px;width:18px;height:18px;flex:0 0 auto}
 @keyframes drop{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
 @keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
 @keyframes spin{to{transform:rotate(360deg)}}
+  
 
 header{animation:drop .5s ease backwards}
 .guide{animation:rise .4s ease backwards}
@@ -96,6 +97,51 @@ input[type=search]:focus{border-color:var(--ac);box-shadow:0 0 0 4px var(--acs)}
 body,.guide,.tg,input[type=search],.warn{transition:background-color .35s,color .35s,border-color .35s}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  /* ---- EKSTRA ANİMASYONLAR ---- */
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes shine{to{background-position:200% center}}
+@keyframes stripes{to{background-position:20px 0}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(43,91,255,.5)}50%{box-shadow:0 0 0 12px rgba(43,91,255,0)}}
+@keyframes nudge{0%,100%{transform:none}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@keyframes drift{from{transform:translate(-3%,-2%) scale(1)}to{transform:translate(3%,3%) scale(1.1)}}
+@keyframes burst{0%{opacity:1;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(var(--x),260px) rotate(var(--r)) scale(1.2)}}
+
+/* hareket eden arka plan ışıkları */
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
+background:radial-gradient(circle at 20% 25%,var(--acs),transparent 40%),radial-gradient(circle at 80% 70%,var(--acs),transparent 42%);
+animation:drift 14s ease-in-out infinite alternate}
+
+/* parlayan başlık */
+#h1{background:linear-gradient(90deg,var(--ink),var(--ac),var(--ink));background-size:200% auto;
+-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+
+/* ikonlar hafifçe süzülür */
+.card .ic{animation:bob 3s ease-in-out infinite}
+.card:nth-child(even) .ic{animation-delay:-1.5s}
+.card:nth-child(3n) .ic{animation-delay:-.8s}
+.card:hover .ic{animation:none;transform:scale(1.2) rotate(-8deg)}
+
+/* Format kartı nabız gibi parlar */
+.grid.in .card.hot{animation:rise .45s ease .02s backwards,glow 2.4s ease-in-out .6s infinite}
+
+/* uyarı kutusu sallanır */
+.warn{animation:rise .4s ease .15s backwards,nudge .6s ease .7s}
+
+/* ilerleme çubuğu çizgili akar */
+.bar i{background-image:linear-gradient(45deg,rgba(255,255,255,.28) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.28) 50%,rgba(255,255,255,.28) 75%,transparent 75%);
+background-size:20px 20px;animation:stripes 1s linear infinite;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+
+/* tamamlanan adım yeşilimsi parlar */
+li{transition:background-color .3s}
+li.done{background-color:rgba(21,122,74,.09)}
+li.done .t{transition:color .3s}
+li input{accent-color:var(--ok);transition:transform .15s}
+li input:checked{transform:scale(1.15)}
+
+/* konfeti */
+.cf{position:fixed;z-index:99;pointer-events:none;font-size:1.4rem;animation:burst 1.2s ease-out forwards}
+
+@media (prefers-reduced-motion:reduce){.cf{display:none}}
 </style>
   <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1b7f4d">
@@ -178,6 +224,8 @@ var UD={tr:{h1:'Android Yardım Paneli',sb:'Telefonunda sorun mu var? Başlığa
 var U=UD.tr,L='tr',cur=null;try{L=localStorage.getItem('al')==='en'?'en':'tr'}catch(e){}
 function tx(x){return L==='en'&&TE[x.id]?Object.assign({},x,TE[x.id]):x}
 function applyLang(){U=UD[L];document.documentElement.lang=L;document.getElementById('h1').textContent=U.h1;document.getElementById('sb').textContent=U.sb;q.placeholder=U.ph;em.textContent=U.em;document.getElementById('lg').textContent=L==='en'?'TR':'EN';document.getElementById('th').textContent=U.th;if(cur)open_(cur);else list()}
+var st={};
+  function boom(){var e=["🎉","✨","✅","⭐","🎊"],b=document.getElementById("pb").getBoundingClientRect();for(var i=0;i<18;i++){var s=document.createElement("span");s.className="cf";s.textContent=e[i%5];s.style.left=(b.left+b.width*Math.random())+"px";s.style.top=b.top+"px";s.style.setProperty("--x",(Math.random()*160-80)+"px");s.style.setProperty("--r",(Math.random()*720-360)+"deg");s.style.animationDelay=(Math.random()*.2)+"s";document.body.appendChild(s);setTimeout(function(el){el.remove()},1600,s)}}
 var st={};
 function sv(){try{localStorage.setItem("ay",JSON.stringify(st))}catch(e){}}
 try{st=JSON.parse(localStorage.getItem("ay")||"{}")}catch(e){st={}}
